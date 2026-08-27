@@ -28,28 +28,45 @@ import michaelEnyinnaImg from "@/public/Michael Enyinnaya.png";
 interface sidebarMenuItemDetail {
 	img: StaticImageData;
 	name: string;
+	tabNum: number;
+	activeTab: number;
+}
+
+interface DashboardSidebarProps {
+	setTab: (tab: number) => void;
+	activeTab?: number;
 }
 
 const sidebarMenuItemDetailsGrpOne: sidebarMenuItemDetail[] = [
 	{
 		img: overviewImg,
 		name: "OVERVIEW",
+		tabNum: 0,
+		activeTab: 0,
 	},
 	{
 		img: objectiveImg,
 		name: "OBJECTIVES",
+		tabNum: 1,
+		activeTab: 1,
 	},
 	{
 		img: intiativeImg,
 		name: "INTIATIVES",
+		tabNum: 2,
+		activeTab: 2,
 	},
 	{
 		img: roadMapImg,
 		name: "ROADMAP",
+		tabNum: 3,
+		activeTab: 3,
 	},
 	{
 		img: reportsImg,
 		name: "REPORTS",
+		tabNum: 4,
+		activeTab: 4,
 	},
 ];
 
@@ -57,18 +74,24 @@ const sidebarMenuItemDetailsGrpTwo: sidebarMenuItemDetail[] = [
 	{
 		img: teamImg,
 		name: "TEAMS",
+		tabNum: 5,
+		activeTab: 5,
 	},
 	{
 		img: documentImg,
 		name: "DOCUMENTS",
+		tabNum: 6,
+		activeTab: 6,
 	},
 	{
 		img: settingsImg,
 		name: "SETTINGS",
+		tabNum: 7,
+		activeTab: 7,
 	},
 ];
 
-export function DashboardSidebar() {
+export function DashboardSidebar({ setTab, activeTab }: DashboardSidebarProps) {
 	return (
 		<Sidebar className="border-r-[#D0D0D0] absolute z-10">
 			<SidebarHeader className="border-b border-b-[#D0D0D0] p-5 bg-[#FFFCF2]">
@@ -81,24 +104,34 @@ export function DashboardSidebar() {
 					<SidebarGroup className="flex flex-col gap-2 border-b border-[#D0D0D0] py-5">
 						{sidebarMenuItemDetailsGrpOne.map((menuItem, i) => (
 							<SidebarMenuItem className="py-3 px-1.5" key={i}>
-								<Link className="flex items-center gap-4" href="">
+								<div
+									className={
+										activeTab === menuItem.tabNum
+											? `flex items-center gap-4 cursor-pointer bg-[#FBF1E4]`
+											: `flex items-center gap-4 cursor-pointer`
+									}
+									onClick={() => setTab(menuItem.tabNum)}
+								>
 									<Image src={menuItem.img} alt="" />
 									<span className="text-[#141414] text-[0.8125rem] font-[Geist Mono] font-medium">
 										{menuItem.name}
 									</span>
-								</Link>
+								</div>
 							</SidebarMenuItem>
 						))}
 					</SidebarGroup>
 					<SidebarGroup className="flex flex-col gap-2 ">
 						{sidebarMenuItemDetailsGrpTwo.map((menuItem, i) => (
 							<SidebarMenuItem className="py-3 px-1.5" key={i}>
-								<Link className="flex items-center gap-4" href="">
+								<div
+									className="flex items-center gap-4 cursor-pointer"
+									onClick={() => setTab(menuItem.tabNum)}
+								>
 									<Image src={menuItem.img} alt="" />
 									<span className="text-[#141414] text-[0.8125rem] font-[Geist Mono] font-medium">
 										{menuItem.name}
 									</span>
-								</Link>
+								</div>
 							</SidebarMenuItem>
 						))}
 					</SidebarGroup>
