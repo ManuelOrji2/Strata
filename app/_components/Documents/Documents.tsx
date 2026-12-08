@@ -22,7 +22,7 @@ interface strataTeamsHighlightsCardDetail {
 	h1: string;
 	digits: number | string;
 	changes: string | null;
-	changes_comment: string | StaticImageData;
+	changes_comment: string;
 }
 
 const strataTeamsHighlightsCardDetails: strataTeamsHighlightsCardDetail[] = [

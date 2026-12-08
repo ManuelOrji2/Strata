@@ -3,16 +3,17 @@
 import Logo from "@/app/_components/Logo/Logo";
 import Image from "next/image";
 import Link from "next/link";
+import { Menu } from "lucide-react";
 import dropdownIcon from "@/public/dropdownicon.png";
 
 const Navigation = () => {
 	return (
-		<div className="fixed z-10 flex items-center justify-center border-b bg-[#FFFCF2] border-[#D0D0D0] w-full">
-			<nav className="container m-auto flex items-center justify-between h-24.25  border-x border-[#D0D0D0] px-8">
-				<Link className="cursor-pointer" href="/">
+		<div className="landing-navigation fixed z-10 flex items-center justify-center border-b bg-[#FFFCF2] border-[#D0D0D0] w-full">
+			<nav className="landing-navigation-inner container m-auto flex items-center justify-between border-x border-[#D0D0D0] px-8">
+				<Link className="landing-navigation-brand cursor-pointer" href="/">
 					<Logo />
 				</Link>
-				<div className="flex items-center gap-8 justify-between">
+				<div className="landing-navigation-links flex items-center gap-8 justify-between">
 					<Link href="" className="flex items-center gap-2 cursor-pointer">
 						<span>PRODUCT</span>
 						<Image src={dropdownIcon} alt="" />
@@ -28,7 +29,7 @@ const Navigation = () => {
 						<Image src={dropdownIcon} alt="" />
 					</Link>
 				</div>
-				<div className="flex items-center justify-between gap-2.5 text-[0.8rem]">
+				<div className="landing-navigation-actions flex items-center justify-between gap-2.5 text-[0.8rem]">
 					<button className="text-[#656565] text-[0.8rem] cursor-pointer">
 						LOG IN
 					</button>
@@ -36,6 +37,21 @@ const Navigation = () => {
 						START FREE TRIAL
 					</button>
 				</div>
+				<details className="landing-mobile-nav">
+					<summary aria-label="Open navigation menu">
+						<Menu aria-hidden="true" />
+					</summary>
+					<div className="landing-mobile-nav-menu">
+						<Link href="">PRODUCT</Link>
+						<Link href="">PRICING</Link>
+						<Link href="">INTEGRATION</Link>
+						<Link href="">RESOURCES</Link>
+						<div className="landing-mobile-nav-actions">
+							<button type="button">LOG IN</button>
+							<button type="button">START FREE TRIAL</button>
+						</div>
+					</div>
+				</details>
 			</nav>
 		</div>
 	);

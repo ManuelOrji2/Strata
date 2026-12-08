@@ -88,7 +88,6 @@ interface theProblemSecCardDetail {
 	img: StaticImageData;
 	h1: string;
 	p: string;
-	br: string;
 }
 
 const theProblemSecCardDetails: theProblemSecCardDetail[] = [
@@ -97,21 +96,18 @@ const theProblemSecCardDetails: theProblemSecCardDetail[] = [
 		img: launchMobileImg,
 		h1: "Priorities shift without visibility",
 		p: "As teams grow, goals evolve — but updates don’t reach everyone. Work continues, but alignment fades.",
-		br: "border-r border-[#D0D0D0]",
 	},
 	{
 		num: "[02]",
 		img: strategyImg,
 		h1: " Strategy stays in documents",
 		p: "Plans sit in slides and Notion pages. Execution happens elsewhere  disconnected from strategy.",
-		br: "border-r border-[#D0D0D0]",
 	},
 	{
 		num: "[03]",
 		img: partnerOutreachImg,
 		h1: "No clear ownership of outcomes",
 		p: "Objectives are shared, but accountability isn’t. Teams move, but results stall.",
-		br: "",
 	},
 ];
 
@@ -315,7 +311,6 @@ interface testimony {
 	img: StaticImageData;
 	name: string;
 	position: string;
-	borderRight: string;
 }
 
 const testimonies: testimony[] = [
@@ -325,7 +320,6 @@ const testimonies: testimony[] = [
 		img: sarahJohnsonImg,
 		name: "Sarah Johnson",
 		position: "Head of product, ACME",
-		borderRight: "0.5px solid #D0D0D0",
 	},
 	{
 		quoteImgTag: quoteImgTag,
@@ -333,7 +327,6 @@ const testimonies: testimony[] = [
 		img: martinsIzuImg,
 		name: "Martins Izu",
 		position: "CEO, NCS Crop",
-		borderRight: "0.5px solid #D0D0D0",
 	},
 	{
 		quoteImgTag: quoteImgTag,
@@ -341,61 +334,22 @@ const testimonies: testimony[] = [
 		img: emmaWilsonImg,
 		name: "Emma Wilson",
 		position: "Founder, Tuple",
-		borderRight: "none",
 	},
 ];
 
 // Impact Section Logos
-interface logo {
-	img: StaticImageData;
-	borderRight: string;
-}
-
-const impactSecLogos: logo[] = [
-	{
-		img: impactlogo1,
-		borderRight: "0.5px solid #D0D0D0",
-	},
-	{
-		img: impactlogo2,
-		borderRight: "0.5px solid #D0D0D0",
-	},
-	{
-		img: impactlogo3,
-		borderRight: "0.5px solid #D0D0D0",
-	},
-	{
-		img: impactlogo4,
-		borderRight: "0.5px solid #D0D0D0",
-	},
-	{
-		img: impactlogo5,
-		borderRight: "0.5px solid #D0D0D0",
-	},
-	{
-		img: impactlogo6,
-		borderRight: "0.5px solid #D0D0D0",
-	},
-	{
-		img: impactlogo7,
-		borderRight: "0.5px solid #D0D0D0",
-	},
-	{
-		img: impactlogo8,
-		borderRight: "0.5px solid #D0D0D0",
-	},
-	{
-		img: impactlogo9,
-		borderRight: "0.5px solid #D0D0D0",
-	},
-	{
-		img: impactlogo10,
-		borderRight: "0.5px solid #D0D0D0",
-	},
-	{
-		img: impactlogo11,
-		borderRight: "none",
-	},
+const impactSecLogos: StaticImageData[] = [
+	impactlogo1,
+	impactlogo2,
+	impactlogo3,
+	impactlogo4,
+	impactlogo5,
+	impactlogo6,
+	impactlogo7,
+	impactlogo8,
+	impactlogo9,
+	impactlogo10,
+	impactlogo11,
 ];
 
 // FAQ section
@@ -439,21 +393,21 @@ export default function Home() {
 	const [tab, setTab] = useState(2);
 
 	return (
-		<div>
+		<div className="landing-site">
 			<Navigation />
-			<main>
-				<section className="container mx-auto border-x border-[#D0D0D0] ">
-					<div className="font-[manrope] w-[41.75 rem] flex items-center flex-col gap-8 pt-48">
-						<h1 className="text-[4rem] text-[#141414] text-center font-semibold w-[41.75 rem] h-[9.25 rem] leading-[115%] tracking-normal">
+			<main className="landing-main">
+				<section className="landing-section landing-hero container mx-auto border-x border-[#D0D0D0]">
+					<div className="landing-hero-content font-[manrope] flex items-center flex-col gap-8">
+						<h1 className="landing-hero-title text-[#141414] text-center font-semibold leading-[115%] tracking-normal">
 							Strategy without the
-							<br /> chaos
+							<br className="landing-desktop-break" /> chaos
 						</h1>
-						<p className="text-[#808080] text-[0.875rem] w-145.5 text-center tracking-[2%]">
+						<p className="landing-hero-description text-[#808080] text-[0.875rem] text-center tracking-[2%]">
 							Strata helps growing teams define priorities, align initiatives,
 							and execute with clarity. Turn strategy into structured plans
 							everyone can act on.
 						</p>
-						<div className="flex items-center">
+						<div className="landing-hero-actions flex items-center">
 							<button className="bg-[#A9E1FF] text-[12px] px-5 py-3 text-[#141414] font-[Geist Mono] cursor-pointer">
 								START FREE TRIAL
 							</button>
@@ -462,7 +416,7 @@ export default function Home() {
 								<Image src={rightArrow} alt="" />
 							</button>
 						</div>
-						<div className="w-full h-144.75 relative">
+						<div className="landing-hero-visual w-full relative">
 							<Image
 								className="object-cover"
 								loading="eager"
@@ -472,82 +426,81 @@ export default function Home() {
 							/>
 						</div>
 					</div>
-					<div>
+					<div className="landing-hero-trust">
 						<p className="font-[Geist Mono] text-[0.8rem] text-center text-[Gray] py-6">
 							TRUSTED BY STRATEGY-FOCUS TEAMS
 						</p>
-						<div className="flex items-center justify-between gap-4 border-y border-[#D0D0D0]">
-							<div className=" border-[#D0D0D0] h-22.75  w-[218.67px] p-7">
-								<Image src={acmeLogo} alt="" />
+						<div className="landing-hero-logos border-y border-[#D0D0D0]">
+							<div className="landing-hero-track">
+								{[0, 1].map((copy) => (
+									<div
+										className="landing-hero-logo-set"
+										aria-hidden={copy === 1}
+										key={copy}
+									>
+										{[acmeLogo, ...heroLogos].map((heroLogo, i) => (
+											<div
+												className="landing-hero-logo"
+												key={`${copy}-${i}`}
+											>
+												<Image src={heroLogo} alt="" />
+											</div>
+										))}
+									</div>
+								))}
 							</div>
-							{heroLogos.map((heroLogo, i) => (
-								<div
-									className="border-l border-[#D0D0D0] h-22.75 w-[218.67px] p-7"
-									key={i}
-								>
-									<Image src={heroLogo} alt="" />
-								</div>
-							))}
 						</div>
 					</div>
 				</section>
-				<section className="container mx-auto border-x border-[#D0D0D0]">
-					<div className="flex flex-col items-center gap-2.5 pt-36">
+				<section className="landing-section landing-problem container mx-auto border-x border-[#D0D0D0]">
+					<div className="landing-section-heading flex flex-col items-center gap-2.5">
 						<span className="text-[#141414] bg-[#F7CF49] font-medium font-[Geist Mono] text-[0.8rem] px-3 p-1.5">
 							THE PROBLEM
 						</span>
-						<h1 className="text-[40px] font-semibold font-[manrope]">
+						<h1 className="landing-section-title text-[40px] font-semibold font-[manrope]">
 							Growth creates misalignment
 						</h1>
-						<p className="text-center text-[0.875rem] text-[#808080] font-medium font-[manrope]">
+						<p className="landing-section-description text-center text-[0.875rem] text-[#808080] font-medium font-[manrope]">
 							As teams scale, priorities shift, ownership blurs, and execution
 							drifts
-							<br /> from strategy.
+							<br className="landing-desktop-break" /> from strategy.
 						</p>
 					</div>
-					<div className=" mt-28">
-						<div className="flex items-center justify-between border-t border-b border-[#D0D0D0] ">
-							{theProblemSecCardDetails.map((theProSecCardDetail, i) => (
-								<div className={`${theProSecCardDetail.br} w-full p-6`} key={i}>
-									<div className="">
-										<span className="text-[0.75rem] text-[#8F8F8F] font-[Geist Mono] font-medium">
-											{theProSecCardDetail.num}
-										</span>
-										<div className="">
-											<Image src={theProSecCardDetail.img} alt="" />
-										</div>
-									</div>
+					<div className="landing-problem-grid">
+						{theProblemSecCardDetails.map((detail) => (
+							<article className="landing-problem-card" key={detail.num}>
+								<div className="landing-problem-card-visual">
+									<span className="text-[0.75rem] text-[#8F8F8F] font-[Geist Mono] font-medium">
+										{detail.num}
+									</span>
+									<Image src={detail.img} alt="" />
 								</div>
-							))}
-						</div>
-						<div className="flex items-center justify-between border-b border-[#D0D0D0]">
-							{theProblemSecCardDetails.map((theProSecCardDetail, i) => (
-								<div key={i} className={`${theProSecCardDetail.br} w-full p-8`}>
-									<h1 className="text-[1rem] font-[manrope] font-semibold">
-										{theProSecCardDetail.h1}
-									</h1>
+								<div className="landing-problem-card-copy">
+									<h2 className="text-[1rem] font-[manrope] font-semibold">
+										{detail.h1}
+									</h2>
 									<p className="text-[#808080] font-[manrope] text-[0.875rem]">
-										{theProSecCardDetail.p}
+										{detail.p}
 									</p>
 								</div>
-							))}
-						</div>
+							</article>
+						))}
 					</div>
 				</section>
-				<section className="container mx-auto border-x border-[#D0D0D0]">
-					<div className="flex flex-col items-center gap-2.5 pt-36">
+				<section className="landing-section landing-solution container mx-auto border-x border-[#D0D0D0]">
+					<div className="landing-section-heading flex flex-col items-center gap-2.5">
 						<span className="text-[#141414] bg-[#F7CF49] font-medium font-[Geist Mono] text-[0.8rem] px-3 p-1.5">
 							THE SOLUTION
 						</span>
-						<h1 className="text-[40px] font-semibold font-[manrope]">
+						<h1 className="landing-section-title text-[40px] font-semibold font-[manrope]">
 							A system for aligned execution
 						</h1>
-						<p className="text-center text-[0.875rem] text-[#808080] font-medium font-[manrope]">
+						<p className="landing-section-description text-center text-[0.875rem] text-[#808080] font-medium font-[manrope]">
 							Strata gives teams a clear structure to define priorities, align
-							<br /> initiatives, and track progress in one place.
+							<br className="landing-desktop-break" /> initiatives, and track progress in one place.
 						</p>
 					</div>
-					<div className="relative mt-24 w-full h-146">
+					<div className="landing-solution-visual relative w-full">
 						<Image
 							className="object-cover"
 							fill
@@ -557,22 +510,22 @@ export default function Home() {
 						/>
 					</div>
 				</section>
-				<section className="container mx-auto border-x border-[#D0D0D0]">
-					<div className="flex flex-col items-center gap-2.5 pt-36">
+				<section className="landing-section landing-features container mx-auto border-x border-[#D0D0D0]">
+					<div className="landing-section-heading flex flex-col items-center gap-2.5">
 						<span className="text-[#141414] bg-[#F7CF49] font-medium font-[Geist Mono] text-[0.8rem] px-3 p-1.5">
 							FEATURES
 						</span>
-						<h1 className="text-[40px] font-semibold font-[manrope]">
+						<h1 className="landing-section-title text-[40px] font-semibold font-[manrope]">
 							Everything you need to execute strategy
 						</h1>
-						<p className="text-center text-[0.875rem] text-[#808080] font-medium font-[manrope]">
+						<p className="landing-section-description text-center text-[0.875rem] text-[#808080] font-medium font-[manrope]">
 							Strata brings objectives, initiatives, and progress into one clear
 							system for
-							<br /> your team.
+							<br className="landing-desktop-break" /> your team.
 						</p>
 					</div>
-					<div className="flex justify-between font-[manrope] w-full h-160.25 mt-32">
-						<div className="flex flex-col justify-between w-full">
+					<div className="landing-feature-layout font-[manrope]">
+						<div className="landing-feature-column">
 							{featuresSecCardDetailsGroup1.map(
 								(featuresSecCardDetailGroup1, i) => (
 									<FeaturesSecCard
@@ -596,10 +549,10 @@ export default function Home() {
 								),
 							)}
 						</div>
-						<div className="relative w-full h-full">
+						<div className="landing-features-visual relative">
 							<Image fill src={featuresImage} alt="" />
 						</div>
-						<div className="flex flex-col justify-between w-full">
+						<div className="landing-feature-column">
 							{featuresSecCardDetailsGroup2.map(
 								(featuresSecCardDetailGroup2, i) => (
 									<FeaturesSecCard
@@ -625,21 +578,23 @@ export default function Home() {
 						</div>
 					</div>
 				</section>
-				<section className="bg-[#141414]">
-					<div className="container mx-auto border-x border-[#464646]">
-						<div className="flex flex-col items-center gap-2.5 pt-36">
+				<section className="landing-pricing bg-[#141414]">
+					<div className="landing-pricing-content container mx-auto border-x border-[#464646]">
+						<div className="landing-section-heading flex flex-col items-center gap-2.5">
 							<span className="text-[#141414] bg-[#F7CF49] font-medium font-[Geist Mono] text-[0.8rem] px-3 p-1.5">
 								PRICING
 							</span>
-							<h1 className="text-[40px] font-semibold font-[manrope] text-[#FFFFFF]">
+							<h1 className="landing-section-title text-[40px] font-semibold font-[manrope] text-[#FFFFFF]">
 								Simple, transparent pricing
 							</h1>
 							<p className="text-center text-[0.875rem] text-[#808080] font-medium font-[manrope]">
 								Start free, upgrade as your team grows. No hidden fees.
 							</p>
-							<div className="flex items-center justify-center bg-[#1F1F1F]">
-								<div className="flex items-center justify-evenly gap-1 px-2 h-11.5 text-[#808080] font-[Geist Mono] text-[0.75rem]">
-									<div
+							<div className="landing-pricing-switcher flex items-center justify-center bg-[#1F1F1F]">
+								<div className="landing-pricing-tabs flex items-center justify-evenly gap-1 px-2 h-11.5 text-[#808080] font-[Geist Mono] text-[0.75rem]" role="group" aria-label="Select a pricing plan">
+									<button
+										type="button"
+										aria-pressed={tab === 0}
 										onClick={() => setTab(0)}
 										className={
 											tab === 0
@@ -648,8 +603,10 @@ export default function Home() {
 										}
 									>
 										FREE
-									</div>
-									<div
+									</button>
+									<button
+										type="button"
+										aria-pressed={tab === 1}
 										onClick={() => setTab(1)}
 										className={
 											tab === 1
@@ -658,8 +615,10 @@ export default function Home() {
 										}
 									>
 										STARTER
-									</div>
-									<div
+									</button>
+									<button
+										type="button"
+										aria-pressed={tab === 2}
 										onClick={() => setTab(2)}
 										className={
 											tab === 2
@@ -668,8 +627,10 @@ export default function Home() {
 										}
 									>
 										PRO
-									</div>
-									<div
+									</button>
+									<button
+										type="button"
+										aria-pressed={tab === 3}
 										onClick={() => setTab(3)}
 										className={
 											tab === 3
@@ -678,10 +639,10 @@ export default function Home() {
 										}
 									>
 										BUSINESS
-									</div>
+									</button>
 								</div>
 							</div>
-							<div className=" mt-20">
+							<div className="landing-pricing-card-wrap">
 								{tab === 0 &&
 									pricingCardDetails.map((pricingCardDetail, i) => (
 										<PricingCard
@@ -724,27 +685,27 @@ export default function Home() {
 									))}
 							</div>
 						</div>
-						<div className="flex justify-between  border-t border-[#464646] mt-32  py-20  font-[manrope]">
-							<div className="flex flex-col gap-3 text-[#808080] pl-10 pr-32 border-r  h-55 border-[#464646]">
+						<div className="landing-enterprise border-t border-[#464646] font-[manrope]">
+							<div className="landing-enterprise-intro text-[#808080]">
 								<span className="font-[Geist Mono] font-normal">
 									ENTERPRISE
 								</span>
-								<h1 className="text-[#FFFFFF] font-semibold text-[2.5rem] leading-[140%]">
+								<h2 className="text-[#FFFFFF] font-semibold text-[2.5rem] leading-[140%]">
 									Built for organizations
-									<br /> at scale
-								</h1>
-								<p className="w-[26.3125 rem] text-[0.875rem] font-medium">
+									<br className="landing-desktop-break" /> at scale
+								</h2>
+								<p className="text-[0.875rem] font-medium">
 									Custom plans for larger teams that need advanced security,
-									<br />
+									<br className="landing-desktop-break" />
 									flexible deployment, and dedicated supports.
 								</p>
 							</div>
-							<div className="flex justify-evenly flex-1 ">
-								<div className="flex flex-col justify-between h-42 ">
+							<div className="landing-enterprise-benefits">
+								<div className="landing-enterprise-benefit-column">
 									{pricingInfoListTextsGroup1.map((pricingInfoTxt, i) => (
 										<div
 											key={i}
-											className="flex items-center gap-2 text-[0.875rem] text-[#F5F5F5] px-16"
+											className="landing-enterprise-benefit flex items-center gap-2 text-[0.875rem] text-[#F5F5F5]"
 										>
 											<Image src={goodMark} alt="" />
 											<span
@@ -752,19 +713,19 @@ export default function Home() {
 													borderBottom: pricingInfoTxt.borderBottom,
 													borderColor: "#464646",
 												}}
-												className="w-67.25  py-4"
+												className="landing-enterprise-benefit-text py-4"
 											>
 												{pricingInfoTxt.txt}
 											</span>
 										</div>
 									))}
 								</div>
-								<div className="flex flex-col items-end ">
-									<div className="flex flex-col justify-between">
+								<div className="landing-enterprise-benefit-column">
+									<div>
 										{pricingInfoListTextsGroup2.map((pricingInfoTxt, i) => (
 											<div
 												key={i}
-												className="flex items-center gap-2 text-[0.875rem] text-[#F5F5F5]"
+												className="landing-enterprise-benefit flex items-center gap-2 text-[0.875rem] text-[#F5F5F5]"
 											>
 												<Image src={goodMark} alt="" />
 												<span
@@ -772,14 +733,14 @@ export default function Home() {
 														borderBottom: pricingInfoTxt.borderBottom,
 														borderColor: "#464646",
 													}}
-													className="w-67.25 py-4"
+													className="landing-enterprise-benefit-text py-4"
 												>
 													{pricingInfoTxt.txt}
 												</span>
 											</div>
 										))}
 									</div>
-									<div className="mt-4">
+									<div className="landing-enterprise-action">
 										<button className="bg-[#A9E1FF] flex items-center gap-2.5 justify-between px-5 py-4 font-[Geist mono] font-medium text-[0.75rem]">
 											<span>CONTACT SALES</span>
 											<Image src={rightArrow} alt="" />
@@ -790,35 +751,34 @@ export default function Home() {
 						</div>
 					</div>
 				</section>
-				<section className="container m-auto border-x border-[#D0D0D0]">
-					<div className="flex flex-col items-center gap-2.5 pt-36">
+				<section className="landing-section landing-impact container m-auto border-x border-[#D0D0D0]">
+					<div className="landing-section-heading flex flex-col items-center gap-2.5">
 						<span className="text-[#141414] bg-[#F7CF49] font-medium font-[Geist Mono] text-[0.75rem] px-3 p-1.5">
 							THE IMPACT
 						</span>
-						<h1 className="text-[40px] font-semibold font-[manrope]">
+						<h1 className="landing-section-title text-[40px] font-semibold font-[manrope]">
 							Clarity changes how teams execute
 						</h1>
-						<p className="text-center text-[0.875rem] text-[#808080] font-medium font-[manrope]">
+						<p className="landing-section-description text-center text-[0.875rem] text-[#808080] font-medium font-[manrope]">
 							When strategy, ownership, and progress live in one place, teams
 							spend less time
-							<br /> coordinating and more time delivering results.
+							<br className="landing-desktop-break" /> coordinating and more time delivering results.
 						</p>
 					</div>
-					<div className="flex items-center justify-evenly border-y border-[#D0D0D0] mt-24">
+					<div className="landing-testimonials border-y border-[#D0D0D0]">
 						{testimonies.map((testimony, i) => (
 							<div
-								style={{ borderRight: testimony.borderRight }}
-								className="w-full flex flex-col justify-between] p-8"
+								className="landing-testimonial flex flex-col justify-between"
 								key={i}
 							>
-								<div className="flex flex-col gap-4 h-72.75">
+								<div className="landing-testimonial-quote flex flex-col gap-4">
 									<Image src={testimony.quoteImgTag} alt="" />
-									<h1 className="text-[1.625rem] w-95.25 text-[#141414] font-[manrope] font-semibold tracking-[2%] leading-[140%]">
+									<h2 className="text-[1.625rem] text-[#141414] font-[manrope] font-semibold tracking-[2%] leading-[140%]">
 										{testimony.quotes}
-									</h1>
+									</h2>
 								</div>
-								<div className="flex items-center gap-2">
-									<div className="w-20 h-15.25">
+								<div className="landing-testimonial-author flex items-center gap-2">
+									<div className="landing-testimonial-avatar">
 										<Image src={testimony.img} alt="" />
 									</div>
 
@@ -830,27 +790,33 @@ export default function Home() {
 							</div>
 						))}
 					</div>
-					<div className="text-center text-[1.75rem] font-[manrope] font-semibold leading-[140%] tracking-[0%] py-10">
+					<div className="landing-impact-heading text-center text-[1.75rem] font-[manrope] font-semibold leading-[140%] tracking-[0%]">
 						<h2>Strata works with the tools your team already uses</h2>
 					</div>
-					<div className="flex items-center justify-evenly border-y border-[#D0D0D0]">
-						{impactSecLogos.map((logo, i) => (
-							<div
-								className="py-8 pl-10 pr-12"
-								style={{ borderRight: logo.borderRight }}
-								key={i}
-							>
-								<Image src={logo.img} alt="" />
-							</div>
-						))}
+					<div className="landing-impact-logos border-y border-[#D0D0D0]">
+						<div className="landing-impact-track">
+							{[0, 1].map((copy) => (
+								<div
+									className="landing-impact-logo-set"
+									aria-hidden={copy === 1}
+									key={copy}
+								>
+									{impactSecLogos.map((logo, i) => (
+										<div className="landing-impact-logo" key={`${copy}-${i}`}>
+											<Image src={logo} alt="" />
+										</div>
+									))}
+								</div>
+							))}
+						</div>
 					</div>
-					<div className="text-center py-8 font-[manrope] font-semibold leading-[140%] text-[0.875rem] text-[#808080]">
+					<div className="landing-impact-note text-center font-[manrope] font-semibold leading-[140%] text-[0.875rem] text-[#808080]">
 						<p>More integrations coming soon...</p>
 					</div>
 				</section>
-				<section>
-					<div className="flex justify-evenly h-248.75 container mx-auto border-x border-[#D0D0D0]">
-						<div className="relative h-full w-full flex flex-col items-center justify-center gap-4">
+				<section className="landing-section landing-faq">
+					<div className="landing-faq-layout container mx-auto border-x border-[#D0D0D0]">
+						<div className="landing-faq-art relative flex flex-col items-center justify-center gap-4">
 							<Image
 								className="object-cover -z-5"
 								fill
@@ -860,24 +826,24 @@ export default function Home() {
 							<Image className="" src={faqSecImg1} alt="" />
 							<Image className="" src={faqSecImg2} alt="" />
 						</div>
-						<div className="w-full flex flex-col gap-9">
-							<div className="flex flex-col gap-2.5 pt-24 px-8">
+						<div className="landing-faq-content flex flex-col gap-9">
+							<div className="landing-section-heading flex flex-col gap-2.5">
 								<div>
 									<span className="text-[#141414] bg-[#F7CF49] font-medium font-[Geist Mono] text-[0.75rem] px-3 p-1.5">
 										FAQ
 									</span>
 								</div>
-								<h1 className="text-[40px] font-semibold font-[manrope]">
+								<h2 className="landing-section-title text-[40px] font-semibold font-[manrope]">
 									Everything you need to
-									<br /> know
-								</h1>
-								<p className="text-[0.875rem] text-[#808080] font-medium font-[manrope]">
+									<br className="landing-desktop-break" /> know
+								</h2>
+								<p className="landing-section-description text-[0.875rem] text-[#808080] font-medium font-[manrope]">
 									Answers to common questions about Strata. Need more help?
 									Reach out to us at
-									<br /> help@strata.com.
+									<br className="landing-desktop-break" /> help@strata.com.
 								</p>
 							</div>
-							<div className="px-8">
+							<div className="landing-faq-accordion">
 								{faqAccordionDetails.map((faqAccordionDetail, i) => (
 									<Accordion key={i} defaultValue={[i]}>
 										<AccordionItem value={0}>
@@ -894,29 +860,36 @@ export default function Home() {
 						</div>
 					</div>
 				</section>
-				<section className="bg-[#4B4B4B]">
-					<div className="container m-auto border-x border-[#ADADAD] flex flex-col items-center gap-2.5 py-20">
+				<section className="landing-cta bg-[#4B4B4B]">
+					<div className="landing-cta-content container m-auto border-x border-[#ADADAD] flex flex-col items-center gap-2.5 py-20">
 						<span className="text-[#141414] bg-[#F7CF49] font-medium font-[Geist Mono] text-[0.75rem] px-3 p-1.5">
 							READY TO START?
 						</span>
 
-						<div className="h-[131.98px] flex text-[3.75rem] justify-evenly border-y border-[#ADADAD] font-[manrope] font-semibold leading-[114.99999999999999%] tracking-[0%] text-[#FFFCF2] w-full my-8">
-							<div className="border-r border-[#ADADAD] text-right p-4 pt-6.5 w-full">
+						<div
+							className="cta-text-row flex justify-evenly border-y border-[#ADADAD] font-[manrope] font-semibold tracking-[0%] text-[#FFFCF2] w-full my-8"
+							role="group"
+							aria-label="Turn strategy into execution, alignment, purpose, and clarity"
+						>
+							<div className="cta-left-copy border-r border-[#ADADAD] w-full">
 								Turn strategy into
 							</div>
-							<div className=" w-full overflow-hidden relative">
-								<div className="words-ctn flex flex-col absolute w-full ">
-									<div className="word border-b border-[#ADADAD] text-[#FFFCF2]  p-4 ">
+							<div className="cta-right-copy w-full overflow-hidden relative">
+								<div className="cta-words flex flex-col absolute w-full" aria-hidden="true">
+									<div className="cta-word border-b border-[#ADADAD] text-[#FFFCF2]">
 										Execution
 									</div>
-									<div className="word border-b border-[#ADADAD] text-[#FFFCF2]  p-4">
+									<div className="cta-word border-b border-[#ADADAD] text-[#FFFCF2]">
 										Alignment
 									</div>
-									<div className="word border-b border-[#ADADAD] text-[#FFFCF2] p-4">
+									<div className="cta-word border-b border-[#ADADAD] text-[#FFFCF2]">
 										Purpose
 									</div>
-									<div className="word border-b border-[#ADADAD] text-[#FFFCF2]  p-4">
-										Class
+									<div className="cta-word border-b border-[#ADADAD] text-[#FFFCF2]">
+										Clarity
+									</div>
+									<div className="cta-word border-b border-[#ADADAD] text-[#FFFCF2]">
+										Execution
 									</div>
 								</div>
 							</div>
