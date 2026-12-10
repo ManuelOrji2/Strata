@@ -8,9 +8,9 @@ import dropdownIcon from "@/public/dropdownicon.png";
 
 const Navigation = () => {
 	return (
-		<div className="landing-navigation fixed z-10 flex items-center justify-center border-b bg-[#FFFCF2] border-[#D0D0D0] w-full">
+		<div className="landing-navigation absolute left-0 top-0 z-10 flex items-center justify-center border-b bg-[#FFFCF2] border-[#D0D0D0] w-full">
 			<nav className="landing-navigation-inner container m-auto flex items-center justify-between border-x border-[#D0D0D0] px-8">
-				<Link className="landing-navigation-brand cursor-pointer" href="/">
+				<Link className="landing-navigation-brand cursor-pointer outline-none" href="/">
 					<Logo />
 				</Link>
 				<div className="landing-navigation-links flex items-center gap-8 justify-between">
