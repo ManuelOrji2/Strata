@@ -321,7 +321,7 @@ const LandingPricingSection = () => {
 								))}
 							</div>
 							<div className="landing-enterprise-action">
-								<button className="bg-[#A9E1FF] flex items-center gap-2.5 justify-between px-5 py-4 font-[Geist mono] font-medium text-[0.75rem]">
+								<button className="bg-[#A9E1FF] flex items-center gap-2.5 justify-between px-5 py-4 font-[Geist mono] font-medium text-[0.75rem] cursor-pointer">
 									<span>CONTACT SALES</span>
 									<Image src={rightArrow} alt="" />
 								</button>
