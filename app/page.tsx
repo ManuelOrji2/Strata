@@ -20,15 +20,6 @@ import whiteRightArrow from "@/public/white right arrow.svg";
 
 import goodMark from "@/public/fluent-mdl2_check-mark.png";
 
-// Hero Section Icons and Image imports
-import acmeLogo from "@/public/acme.png";
-import lumenLogo from "@/public/lumen.png";
-import tupleLogo from "@/public/tuple.png";
-import everestLogo from "@/public/everest.png";
-import northridgeLogo from "@/public/northridge.png";
-import cloudonixLogo from "@/public/cloudonix.png";
-import heroImg from "@/public/HomePageHero image.png";
-
 // The Problem Section Images imports
 import launchMobileImg from "@/public/launch mobile app.svg";
 import strategyImg from "@/public/strategy.svg";
@@ -73,15 +64,6 @@ import PricingCard from "./_components/PricingCard/PricingCard";
 import LandingHero from "./_components/LandingHero/LandingHero";
 
 // ******************//
-
-// Hero Section
-const heroLogos = [
-	lumenLogo,
-	tupleLogo,
-	everestLogo,
-	northridgeLogo,
-	cloudonixLogo,
-];
 
 // The Problem Section
 interface theProblemSecCardDetail {
