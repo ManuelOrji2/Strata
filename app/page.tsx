@@ -70,6 +70,7 @@ import faqSecbgImg from "@/public/faq bg.svg";
 import faqSecImg1 from "@/public/faq img1.svg";
 import faqSecImg2 from "@/public/faq img2.svg";
 import PricingCard from "./_components/PricingCard/PricingCard";
+import LandingHero from "./_components/LandingHero/LandingHero";
 
 // ******************//
 
@@ -396,62 +397,7 @@ export default function Home() {
 		<div className="landing-site">
 			<Navigation />
 			<main className="landing-main">
-				<section className="landing-section landing-hero container mx-auto border-x border-[#D0D0D0]">
-					<div className="landing-hero-content font-[manrope] flex items-center flex-col gap-8">
-						<h1 className="landing-hero-title text-[#141414] text-center font-semibold leading-[115%] tracking-normal">
-							Strategy without the
-							<br className="landing-desktop-break" /> chaos
-						</h1>
-						<p className="landing-hero-description text-[#808080] text-[0.875rem] text-center tracking-[2%]">
-							Strata helps growing teams define priorities, align initiatives,
-							and execute with clarity. Turn strategy into structured plans
-							everyone can act on.
-						</p>
-						<div className="landing-hero-actions flex items-center">
-							<button className="bg-[#A9E1FF] text-[12px] px-5 py-3 text-[#141414] font-[Geist Mono] cursor-pointer">
-								START FREE TRIAL
-							</button>
-							<button className="text-[12px] px-5 py-3 text-[#141414] font-[Geist Mono] cursor-pointer flex items-center gap-1">
-								<span>BOOK DEMO</span>
-								<Image src={rightArrow} alt="" />
-							</button>
-						</div>
-						<div className="landing-hero-visual w-full relative">
-							<Image
-								className="object-cover"
-								loading="eager"
-								src={heroImg}
-								fill
-								alt=""
-							/>
-						</div>
-					</div>
-					<div className="landing-hero-trust">
-						<p className="font-[Geist Mono] text-[0.8rem] text-center text-[Gray] py-6">
-							TRUSTED BY STRATEGY-FOCUS TEAMS
-						</p>
-						<div className="landing-hero-logos border-y border-[#D0D0D0]">
-							<div className="landing-hero-track">
-								{[0, 1].map((copy) => (
-									<div
-										className="landing-hero-logo-set"
-										aria-hidden={copy === 1}
-										key={copy}
-									>
-										{[acmeLogo, ...heroLogos].map((heroLogo, i) => (
-											<div
-												className="landing-hero-logo"
-												key={`${copy}-${i}`}
-											>
-												<Image src={heroLogo} alt="" />
-											</div>
-										))}
-									</div>
-								))}
-							</div>
-						</div>
-					</div>
-				</section>
+				<LandingHero />
 				<section className="landing-section landing-problem container mx-auto border-x border-[#D0D0D0]">
 					<div className="landing-section-heading flex flex-col items-center gap-2.5">
 						<span className="text-[#141414] bg-[#F7CF49] font-medium font-[Geist Mono] text-[0.8rem] px-3 p-1.5">
@@ -497,7 +443,8 @@ export default function Home() {
 						</h1>
 						<p className="landing-section-description text-center text-[0.875rem] text-[#808080] font-medium font-[manrope]">
 							Strata gives teams a clear structure to define priorities, align
-							<br className="landing-desktop-break" /> initiatives, and track progress in one place.
+							<br className="landing-desktop-break" /> initiatives, and track
+							progress in one place.
 						</p>
 					</div>
 					<div className="landing-solution-visual relative w-full">
@@ -591,7 +538,11 @@ export default function Home() {
 								Start free, upgrade as your team grows. No hidden fees.
 							</p>
 							<div className="landing-pricing-switcher flex items-center justify-center bg-[#1F1F1F]">
-								<div className="landing-pricing-tabs flex items-center justify-evenly gap-1 px-2 h-11.5 text-[#808080] font-[Geist Mono] text-[0.75rem]" role="group" aria-label="Select a pricing plan">
+								<div
+									className="landing-pricing-tabs flex items-center justify-evenly gap-1 px-2 h-11.5 text-[#808080] font-[Geist Mono] text-[0.75rem]"
+									role="group"
+									aria-label="Select a pricing plan"
+								>
 									<button
 										type="button"
 										aria-pressed={tab === 0}
@@ -762,7 +713,8 @@ export default function Home() {
 						<p className="landing-section-description text-center text-[0.875rem] text-[#808080] font-medium font-[manrope]">
 							When strategy, ownership, and progress live in one place, teams
 							spend less time
-							<br className="landing-desktop-break" /> coordinating and more time delivering results.
+							<br className="landing-desktop-break" /> coordinating and more
+							time delivering results.
 						</p>
 					</div>
 					<div className="landing-testimonials border-y border-[#D0D0D0]">
@@ -875,7 +827,10 @@ export default function Home() {
 								Turn strategy into
 							</div>
 							<div className="cta-right-copy w-full overflow-hidden relative">
-								<div className="cta-words flex flex-col absolute w-full" aria-hidden="true">
+								<div
+									className="cta-words flex flex-col absolute w-full"
+									aria-hidden="true"
+								>
 									<div className="cta-word border-b border-[#ADADAD] text-[#FFFCF2]">
 										Execution
 									</div>
